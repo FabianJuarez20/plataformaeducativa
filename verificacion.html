@@ -85,6 +85,7 @@
         document.getElementById('formVerificacion').addEventListener('submit', function (e) {
             e.preventDefault();
             const rol = sessionStorage.getItem('rolUsuario');
+            if (destinos[rol]) sessionStorage.setItem('sesionActiva', 'si');
             window.location.href = destinos[rol] || 'index.html'; // si no hay rol, regresa al inicio
         });
 

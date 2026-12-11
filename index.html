@@ -360,6 +360,7 @@
             const rol = this.querySelector('input[name="rol"]:checked').value;
             // Aquí iría el guardado del nuevo usuario
            sessionStorage.setItem('rolUsuario', rol);
+sessionStorage.setItem('sesionActiva', 'si');
 window.location.href = (rol === 'profesor') ? 'PerfilMaestro.html' : 'PerfilAlumno.html';
         });
 
