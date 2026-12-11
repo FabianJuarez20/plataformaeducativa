@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluaciones</title>
+    <!-- Fuente Poppins de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Hoja de estilos de la página -->
+    <link rel="stylesheet" href="EstiloVerificacion.css">
+</head>
+
+<body>
+
+    <!-- ===== Encabezado: logo, títulos y menú principal ===== -->
+    <header class="top-header">
+        <div class="header-brand">
+            <div class="logo-box">
+                <!-- Si logo.png no carga, onerror pone una imagen de respaldo -->
+                <img src="logo.png" alt="Logo Universidad de la Sierra"
+                    onerror="this.src='https://via.placeholder.com/150x50?text=UNISIERRA'">
+            </div>
+            <div class="header-titles">
+                <h1>Plataforma Educativa</h1>
+                <p>Universidad de la Sierra</p>
+            </div>
+        </div>
+        <nav class="header-nav" aria-label="Navegación principal">
+            <ul>
+                <li><a href="PanelMaestro.html">Inicio</a></li>
+                <!-- La clase "activo" marca la página en la que estamos -->
+                <li><a href="#" class="activo">Evaluaciones</a></li>
+                <li><a href="#">Entregas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="evaluaciones" class="auth-vista ancho">
+
+            <div class="contenedor-titulo">
+                <h2 class="titulo-seccion">Crear Nueva Evaluación</h2>
+            </div>
+
+            <form class="form-auth" action="/crear-evaluacion" method="POST">
+
+                <!-- ===== Sección 1: datos generales de la evaluación ===== -->
+                <fieldset>
+                    <legend>Información general</legend>
+                    <p>
+                        <label for="titulo">Título de la evaluación:</label>
+                        <input type="text" id="titulo" name="titulo" required>
+                    </p>
+                    <p>
+                        <label for="materia">Materia / Curso:</label>
+                        <!-- El value de cada opción es la clave que se usa en el objeto BANCO del script -->
+                        <select id="materia" name="materia" required>
+                            <option value="">Seleccione una materia</option>
+                            <option value="redes">Fundamentos de Redes Computacionales</option>
+                            <option value="bd">Base De Datos</option>
+                            <option value="hardware">Hardware</option>
+                            <option value="software">Software</option>
+                        </select>
+                    </p>
+                    <p>
+                        <label for="descripcion">Descripción / Instrucciones:</label>
+                        <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
+                    </p>
+                </fieldset>
+
+                <!-- ===== Sección 2: banco de preguntas (se llena con JavaScript) ===== -->
+                <fieldset>
+                    <legend>Banco de preguntas</legend>
+
+                    <div class="fila">
+                        <p>
+                            <label for="filtro-tema">Filtrar por tema:</label>
+                            <!-- Las opciones de tema se generan al elegir la materia -->
+                            <select id="filtro-tema">
+                                <option value="">Todos los temas</option>
+                            </select>
+                        </p>
+                        <p>
+                            <label for="cantidad-azar">Elegir al azar (cantidad):</label>
+                            <input type="number" id="cantidad-azar" min="1" value="5">
+                        </p>
+                    </div>
+
+                    <!-- Botones de selección rápida (type="button" para que no envíen el formulario) -->
+                    <div class="acciones-banco">
+                        <button type="button" class="btn-secundario" id="btnTodas">Seleccionar todas</button>
+                        <button type="button" class="btn-secundario" id="btnAzar">Elegir al azar</button>
+                        <button type="button" class="btn-secundario" id="btnLimpiar">Limpiar selección</button>
+                    </div>
+
+                    <!-- Aquí el script dibuja la lista de preguntas con sus casillas -->
+                    <div id="listaPreguntas" class="lista-preguntas">
+                        <p class="vacio">Seleccione una materia para ver su banco de preguntas.</p>
+                    </div>
+
+                    <p id="contadorPreguntas" class="contador-preguntas">0 preguntas seleccionadas</p>
+                    <!-- Aviso de error: está oculto (hidden) hasta que se intenta enviar sin preguntas -->
+                    <p id="avisoPreguntas" class="aviso-preguntas" role="alert" hidden>Selecciona al menos una pregunta
+                        del banco.</p>
+                </fieldset>
+
+                <!-- ===== Sección 3: fechas y duración ===== -->
+                <fieldset>
+                    <legend>Tiempo</legend>
+                    <div class="fila">
+                        <p>
+                            <label for="apertura">Fecha y hora de apertura:</label>
+                            <input type="datetime-local" id="apertura" name="apertura" required>
+                        </p>
+                        <p>
+                            <label for="cierre">Fecha y hora de cierre:</label>
+                            <input type="datetime-local" id="cierre" name="cierre" required>
+                        </p>
+                    </div>
+                    <div class="fila">
+                        <p>
+                            <label for="duracion">Duración del examen (minutos):</label>
+                            <!-- Entre 5 y 180 minutos; 60 por defecto -->
+                            <input type="number" id="duracion" name="duracion" min="5" max="180" value="60" required>
+                        </p>
+                    </div>
+                </fieldset>
+
+                <!-- ===== Sección 4: método de calificación y retroalimentación ===== -->
+                <fieldset>
+                    <legend>Calificación</legend>
+                    <div class="fila">
+                        <p>
+                            <label for="tipo-calificacion">Método de calificación:</label>
+                            <select id="tipo-calificacion" name="tipo-calificacion" required>
+                                <option value="">Seleccione un método</option>
+                                <option value="automatica-total">Automática total</option>
+                                <option value="automatica-parcial">Automática parcial (requiere revisión)</option>
+                                <option value="manual">Manual por el docente</option>
+                            </select>
+                        </p>
+                        <p>
+                            <label for="puntaje-aprobatorio">Puntaje mínimo aprobatorio:</label>
+                            <input type="number" id="puntaje-aprobatorio" name="puntaje-aprobatorio" min="0" max="100"
+                                value="60" required>
+                        </p>
+                    </div>
+
+                    <!-- Qué ve el alumno al terminar (las dos primeras casillas vienen marcadas) -->
+                    <div class="grupo-checks">
+                        <span class="grupo-titulo">Mostrar al alumno después de enviar:</span>
+                        <label class="check"><input type="checkbox" name="feedback" value="puntaje" checked> Puntaje
+                            obtenido</label>
+                        <label class="check"><input type="checkbox" name="feedback" value="respuestas_correctas"
+                                checked> Respuestas correctas</label>
+                        <label class="check"><input type="checkbox" name="feedback" value="retroalimentacion">
+                            Retroalimentación por pregunta</label>
+                    </div>
+
+                    <!-- Mensajes que verá el alumno según apruebe o no -->
+                    <p>
+                        <label for="retro-bien">Si aprueba:</label>
+                        <textarea id="retro-bien" name="retro-bien" rows="3"
+                            placeholder="¡Excelente trabajo! Has aprobado la evaluación."></textarea>
+                    </p>
+                    <p>
+                        <label for="retro-mal">Si no aprueba:</label>
+                        <textarea id="retro-mal" name="retro-mal" rows="3"
+                            placeholder="Necesitas repasar el material. Puedes intentarlo de nuevo."></textarea>
+                    </p>
+                </fieldset>
+
+                <!-- ===== Sección 5: intentos y opciones extra ===== -->
+                <fieldset>
+                    <legend>Otras opciones</legend>
+                    <div class="fila">
+                        <p>
+                            <label for="intentos">Intentos permitidos:</label>
+                            <input type="number" id="intentos" name="intentos" min="1" max="3" value="1" required>
+                        </p>
+                        <p>
+                            <label for="calificacion">Calificación máxima:</label>
+                            <input type="number" id="calificacion" name="calificacion" min="1" max="100" value="10"
+                                required>
+                        </p>
+                    </div>
+
+                    <div class="grupo-checks">
+                        <label class="check"><input type="checkbox" name="aleatorio"> Orden de preguntas
+                            aleatorio</label>
+                        <label class="check"><input type="checkbox" name="mostrar_resultados"> Mostrar resultados al
+                            finalizar</label>
+                        <label class="check"><input type="checkbox" name="permitir_atras"> Permitir regresar a preguntas
+                            anteriores</label>
+                    </div>
+                </fieldset>
+
+                <!-- ===== Botones finales ===== -->
+                <div class="acciones-form">
+                    <!-- OJO: hay un "<" de más antes de "button" (<<button); por eso este botón no se dibuja bien. No lo cambié porque solo pediste comentarios. -->
+                    <<button type="submit" class="btn-guardar">Crear Evaluación</button>
+                    <!-- Cancelar regresa al panel del maestro sin guardar nada -->
+                    <button type="button" class="btn-secundario"
+                        onclick="window.location.href='PanelMaestro.html'">Cancelar</button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Universidad de la Sierra — División de Ingeniería en Sistemas Computacionales</p>
+        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 6px;">Plataforma Web de Aprendizaje Asistido</p>
+    </footer>
+
+
+<script>
+    // ===================================================================
+    // BANCO DE PREGUNTAS
+    // Cada materia (hardware, redes, software, bd) es una lista de preguntas.
+    // Formato de cada pregunta:
+    //   tema: tema al que pertenece (se usa en el filtro)
+    //   q:    texto de la pregunta
+    //   o:    lista de opciones de respuesta
+    //   c:    índice de la respuesta correcta (0 = primera opción, 1 = segunda...)
+    // ===================================================================
+    const BANCO = {
+        hardware: [
+            { tema: '1.1 Introducción al Hardware', q: '¿Qué es el hardware?', o: ['Los programas y el sistema operativo', 'Los componentes físicos, tangibles y electrónicos de un sistema informático', 'Las instrucciones lógicas de un equipo', 'Los archivos del usuario'], c: 1 },
+            { tema: '1.1 Introducción al Hardware', q: '¿Cuál de los siguientes es un ejemplo de software?', o: ['Placa base', 'Procesador', 'Sistema operativo', 'Disco duro'], c: 2 },
+            { tema: '1.1 Introducción al Hardware', q: 'La arquitectura de Von Neumann utiliza:', o: ['Solo una CPU y un monitor', 'Una unidad de procesamiento, memoria principal y mecanismos de entrada/salida', 'Solo memoria y disco duro', 'Una red de servidores'], c: 1 },
+            { tema: '1.2 CPU, RAM y Placa Base', q: '¿Qué elementos componen la CPU?', o: ['Núcleos, caché y unidad de control', 'Pantalla, teclado y mouse', 'Disco duro y fuente de poder', 'Switch y router'], c: 0 },
+            { tema: '1.2 CPU, RAM y Placa Base', q: 'La memoria RAM es una memoria:', o: ['No volátil de almacenamiento permanente', 'Volátil de trabajo, ultra rápida, donde se cargan las aplicaciones activas', 'Exclusiva de la tarjeta de video', 'Que solo almacena el sistema operativo'], c: 1 },
+            { tema: '1.2 CPU, RAM y Placa Base', q: '¿Cuál es la función de la placa base (motherboard)?', o: ['Enfriar el procesador', 'Convertir corriente alterna en continua', 'Interconectar todos los componentes del sistema', 'Almacenar los archivos del usuario'], c: 2 },
+            { tema: '1.3 Buses y Fuente de Poder', q: '¿Cuáles son ejemplos de buses de datos?', o: ['PCIe, SATA y USB', 'HTML, CSS y JavaScript', 'Word, Excel y PowerPoint', 'RAM, ROM y caché'], c: 0 },
+            { tema: '1.3 Buses y Fuente de Poder', q: '¿Qué hace la fuente de alimentación (PSU)?', o: ['Transforma la corriente alterna en corriente continua regulada para los componentes', 'Almacena los datos del sistema', 'Procesa las instrucciones del programa', 'Conecta el equipo a Internet'], c: 0 },
+            { tema: '1.3 Buses y Fuente de Poder', q: '¿Qué certificación destaca en las fuentes de alimentación?', o: ['80 Plus', 'USB-C', 'PCIe 4.0', 'Wi-Fi 6'], c: 0 }
+        ],
+        redes: [
+            { tema: '1.0 Introducción a las Redes', q: '¿Cómo se llaman los pequeños fragmentos en que se dividen los datos al viajar por Internet?', o: ['Bytes', 'Paquetes', 'Cables', 'Nodos'], c: 1 },
+            { tema: '1.0 Introducción a las Redes', q: '¿Qué dispositivos ayudan a que los paquetes viajen por rutas optimizadas?', o: ['Impresoras', 'Monitores', 'Routers', 'Teclados'], c: 2 },
+            { tema: '1.0 Introducción a las Redes', q: '¿Qué infraestructura sostiene la conectividad global?', o: ['Solo antenas de radio', 'Cables submarinos de fibra óptica, antenas móviles, satélites y centros de datos', 'Solo cables de cobre', 'Únicamente servidores locales'], c: 1 },
+            { tema: '1.1 Las Redes Afectan nuestras vidas', q: '¿Cuál es un ejemplo del impacto de las redes en el ámbito laboral?', o: ['Trabajo remoto con videoconferencias y colaboración en tiempo real', 'Eliminación de las computadoras', 'Uso exclusivo de papel', 'Reuniones solo presenciales'], c: 0 },
+            { tema: '1.1 Las Redes Afectan nuestras vidas', q: '¿Qué tecnologías de alta velocidad impulsan las ciudades inteligentes y el IoT?', o: ['5G y fibra óptica', 'Telégrafo y radio AM', 'Disquetes y CD', 'Módems de 56k'], c: 0 },
+            { tema: '1.1 Las Redes Afectan nuestras vidas', q: 'En la educación virtual, ¿qué tipo de plataformas se usan para acceder a recursos académicos?', o: ['LMS', 'BIOS', 'PSU', 'UTP'], c: 0 },
+            { tema: '1.2 Componentes de la red', q: '¿Cuáles son dispositivos finales (hosts)?', o: ['Switches y routers', 'PCs, laptops, servidores e impresoras', 'Cables UTP y fibra óptica', 'Puntos de acceso y satélites'], c: 1 },
+            { tema: '1.2 Componentes de la red', q: '¿Qué dispositivo se usa para conectar equipos dentro de una red local?', o: ['Switch', 'Monitor', 'Impresora', 'Fuente de poder'], c: 0 },
+            { tema: '1.2 Componentes de la red', q: '¿Cuáles son medios de transmisión de una red?', o: ['Switches, routers y hosts', 'Cables de cobre (UTP), fibra óptica y ondas de radio', 'RAM, CPU y placa base', 'Paquetes y tramas'], c: 1 }
+        ],
+        software: [
+            { tema: '1.1 Requisitos de Software', q: '¿Qué describen los requisitos funcionales?', o: ['Lo que el sistema debe hacer: funciones, entradas y salidas', 'El rendimiento y la seguridad del sistema', 'El color de la interfaz', 'El costo del proyecto'], c: 0 },
+            { tema: '1.1 Requisitos de Software', q: '¿Cuál es un ejemplo de requisito no funcional?', o: ['Que el usuario pueda registrarse', 'Que el sistema tenga alta disponibilidad y seguridad', 'Que se pueda subir un archivo', 'Que el profesor pueda crear evaluaciones'], c: 1 },
+            { tema: '1.1 Requisitos de Software', q: '¿Qué es una historia de usuario?', o: ['Un manual técnico extenso', 'Una descripción corta y simple de una característica, contada desde la perspectiva de quien desea la capacidad', 'Un diagrama de clases', 'Un plan de pruebas'], c: 1 },
+            { tema: '1.2 Modelado UML', q: 'En UML, ¿qué representa un actor?', o: ['Una base de datos', 'Un rol de usuario externo o sistema que interactúa con el software', 'Una función del código', 'Un servidor web'], c: 1 },
+            { tema: '1.2 Modelado UML', q: '¿Qué es un caso de uso?', o: ['Una secuencia de acciones que da un valor observable a un actor', 'Una línea de código', 'Un tipo de base de datos', 'Un error del sistema'], c: 0 },
+            { tema: '1.2 Modelado UML', q: '¿Cuáles son relaciones entre elementos de un diagrama de casos de uso?', o: ['Asociación, include, extend y generalización', 'Suma, resta y multiplicación', 'Lectura, escritura y borrado', 'Subida, bajada y carga'], c: 0 },
+            { tema: '2.1 Arquitectura de Software', q: 'En el patrón MVC, ¿qué se encarga de la interfaz de usuario?', o: ['El Modelo', 'La Vista', 'El Controlador', 'El Servidor'], c: 1 },
+            { tema: '2.1 Arquitectura de Software', q: '¿Cómo se caracteriza una aplicación monolítica?', o: ['Es un conjunto de servicios pequeños e independientes', 'Está diseñada como una sola unidad cohesiva y autocontenida', 'No tiene lógica de negocio', 'Solo funciona sin conexión'], c: 1 },
+            { tema: '2.1 Arquitectura de Software', q: '¿Qué estructura una aplicación como un conjunto de servicios pequeños e independientes?', o: ['Monolito', 'Microservicios', 'MVC', 'UML'], c: 1 }
+        ],
+        bd: [] // pega aquí las preguntas de Base de Datos con el mismo formato
+    };
+
+    // ===================================================================
+    // ELEMENTOS DE LA PÁGINA Y ESTADO
+    // ===================================================================
+    const selMateria = document.getElementById('materia');           // lista de materias
+    const selTema = document.getElementById('filtro-tema');          // filtro por tema
+    const lista = document.getElementById('listaPreguntas');         // contenedor de las preguntas
+    const contador = document.getElementById('contadorPreguntas');   // texto "N preguntas seleccionadas"
+    const aviso = document.getElementById('avisoPreguntas');         // mensaje de error
+    const seleccionadas = new Set(); // ids de las preguntas marcadas (Set evita duplicados)
+
+    // ===================================================================
+    // FUNCIONES
+    // ===================================================================
+
+    // Devuelve las preguntas de la materia elegida, con un id único cada una
+    // (por ejemplo "redes-0") y filtradas por tema si hay un tema elegido.
+    function preguntasVisibles() {
+        const todas = (BANCO[selMateria.value] || []).map(function (p, i) {
+            return Object.assign({ id: selMateria.value + '-' + i }, p);
+        });
+        return selTema.value ? todas.filter(function (p) { return p.tema === selTema.value; }) : todas;
+    }
+
+    // Actualiza el texto del contador (singular o plural) y oculta el aviso
+    // de error en cuanto hay al menos una pregunta marcada.
+    function actualizarContador() {
+        const n = seleccionadas.size;
+        contador.textContent = n + (n === 1 ? ' pregunta seleccionada' : ' preguntas seleccionadas');
+        if (n > 0) aviso.hidden = true;
+    }
+
+    // Dibuja la lista de preguntas con una casilla por pregunta.
+    // Las que están en "seleccionadas" aparecen marcadas.
+    function dibujarLista() {
+        // Sin materia elegida: mensaje para que el usuario elija una
+        if (!selMateria.value) {
+            lista.innerHTML = '<p class="vacio">Seleccione una materia para ver su banco de preguntas.</p>';
+            return;
+        }
+        const visibles = preguntasVisibles();
+        // Materia sin preguntas (por ejemplo, Base de Datos por ahora)
+        if (visibles.length === 0) {
+            lista.innerHTML = '<p class="vacio">Esta materia aún no tiene preguntas en el banco.</p>';
+            return;
+        }
+        // Construye el HTML de cada pregunta: casilla + texto + tema y respuesta correcta
+        lista.innerHTML = visibles.map(function (p) {
+            return '<label class="pregunta">' +
+                '<input type="checkbox" name="preguntas" value="' + p.id + '"' + (seleccionadas.has(p.id) ? ' checked' : '') + '>' +
+                '<span><strong>' + p.q + '</strong>' +
+                '<small>' + p.tema + ' · Respuesta: ' + p.o[p.c] + '</small></span>' +
+                '</label>';
+        }).join('');
+    }
+
+    // Llena el filtro de temas con los temas (sin repetir) de la materia elegida.
+    function llenarTemas() {
+        const temas = [];
+        (BANCO[selMateria.value] || []).forEach(function (p) {
+            if (temas.indexOf(p.tema) === -1) temas.push(p.tema);
+        });
+        selTema.innerHTML = '<option value="">Todos los temas</option>' +
+            temas.map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('');
+    }
+
+    // ===================================================================
+    // EVENTOS
+    // ===================================================================
+
+    // Al cambiar de materia: se borra la selección anterior y se recarga todo
+    selMateria.addEventListener('change', function () {
+        seleccionadas.clear();
+        llenarTemas();
+        dibujarLista();
+        actualizarContador();
+    });
+
+    // Al cambiar el filtro de tema: solo se vuelve a dibujar la lista
+    selTema.addEventListener('change', dibujarLista);
+
+    // Al marcar o desmarcar una pregunta: se agrega o quita su id del Set.
+    // Se escucha en el contenedor (y no en cada casilla) porque las casillas
+    // se vuelven a crear cada vez que se dibuja la lista.
+    lista.addEventListener('change', function (e) {
+        if (e.target.name !== 'preguntas') return;
+        if (e.target.checked) seleccionadas.add(e.target.value);
+        else seleccionadas.delete(e.target.value);
+        actualizarContador();
+    });
+
+    // Botón "Seleccionar todas": marca todas las preguntas que se ven en pantalla
+    document.getElementById('btnTodas').addEventListener('click', function () {
+        preguntasVisibles().forEach(function (p) { seleccionadas.add(p.id); });
+        dibujarLista();
+        actualizarContador();
+    });
+
+    // Botón "Limpiar selección": desmarca todo
+    document.getElementById('btnLimpiar').addEventListener('click', function () {
+        seleccionadas.clear();
+        dibujarLista();
+        actualizarContador();
+    });
+
+    // Botón "Elegir al azar": escoge N preguntas al azar entre las visibles
+    document.getElementById('btnAzar').addEventListener('click', function () {
+        const visibles = preguntasVisibles();
+        // Si el campo está vacío o no es número, se usa 1
+        const cantidad = parseInt(document.getElementById('cantidad-azar').value, 10) || 1;
+        // mezclar y tomar las primeras N
+        const elegidas = visibles.slice().sort(function () { return Math.random() - 0.5; }).slice(0, cantidad);
+        seleccionadas.clear();
+        elegidas.forEach(function (p) { seleccionadas.add(p.id); });
+        dibujarLista();
+        actualizarContador();
+    });
+
+    // ===== Envío del formulario =====
+    // Se cancela el envío normal (preventDefault). Si no hay preguntas marcadas
+    // se muestra el aviso; si hay al menos una, se regresa al panel del maestro.
+    document.querySelector('form.form-auth').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (seleccionadas.size === 0) {
+            aviso.hidden = false;
+            aviso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        window.location.href = 'PanelMaestro.html';
+    });
+</script>
+
+</body>
+
+</html>

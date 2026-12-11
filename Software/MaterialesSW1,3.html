@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materiales y Quiz - 2.1. Arquitectura de Software</title>
+    <style>
+        :root {
+            --azul-petroleo: #2c3e50;
+            --gris-neutro: #6c757d;
+            --verde-esmeralda: #198754;
+            --naranja: #fd7e14;
+            --blanco-humo: #e2e8f0;
+            --blanco: #ffffff;
+            --unisierra-green: #006837;      
+            --unisierra-gold: #d4af37;       
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--blanco-humo);
+            color: #1e293b;
+            margin: 0;
+            padding: 0 0 40px 0;
+        }
+
+        header {
+            background-color: var(--unisierra-green);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-bottom: 4px solid var(--unisierra-gold);
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0; 
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-logo {
+            height: 65px;
+            width: auto;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .header-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .header-text p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            margin-top: 0.2rem;
+            margin-bottom: 0;
+        }
+
+        nav {
+            background-color: var(--verde-esmeralda);
+            width: 100%;
+            margin: 0 0 40px 0;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        nav span {
+            color: var(--blanco);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-right: 10px;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--blanco);
+        }
+
+        nav a.activo {
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .contenedor-principal {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .tarjeta-articulo {
+            background-color: var(--blanco);
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .tarjeta-articulo h2 {
+            color: var(--azul-petroleo);
+            font-size: 1.5rem;
+            margin-top: 0;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--blanco-humo);
+        }
+
+        .seccion-contenido {
+            margin-top: 28px;
+        }
+
+        .seccion-contenido h3 {
+            color: var(--unisierra-green);
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+        }
+
+        .concepto-item {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--verde-esmeralda);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 12px;
+        }
+
+        .concepto-item p {
+            margin: 0;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .seccion-quiz {
+            margin-top: 40px;
+            padding-top: 28px;
+            border-top: 2px solid var(--blanco-humo);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .quiz-header h3 {
+            color: var(--azul-petroleo);
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .modulo-badge {
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .quiz-intro {
+            color: #64748b;
+            margin-top: 0;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .pregunta-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 18px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .pregunta-card.correcta {
+            border-color: var(--verde-esmeralda);
+            background-color: #f0fdf4;
+        }
+
+        .pregunta-card.incorrecta {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+
+        .pregunta-titulo {
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 0;
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+
+        .opcion-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            background-color: var(--blanco);
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #334155;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .opcion-label:hover {
+            background-color: #f1f5f9;
+            border-color: var(--azul-petroleo);
+        }
+
+        .opcion-label input[type="radio"] {
+            accent-color: var(--unisierra-green);
+            transform: scale(1.15);
+            cursor: pointer;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .fb-ok {
+            color: var(--unisierra-green);
+        }
+
+        .fb-error {
+            color: #dc2626;
+        }
+
+        .quiz-acciones {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .btn-calificar, .btn-reiniciar {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-calificar {
+            background-color: var(--unisierra-green);
+            color: var(--blanco);
+            box-shadow: 0 3px 6px rgba(0, 104, 55, 0.25);
+        }
+
+        .btn-calificar:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .btn-reiniciar {
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+        }
+
+        .btn-reiniciar:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .resultado-box {
+            margin-top: 24px;
+            padding: 20px;
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            border-left: 5px solid var(--unisierra-gold);
+            border-radius: 8px;
+        }
+
+        .resultado-box h4 {
+            margin: 0 0 6px 0;
+            font-size: 1.15rem;
+            color: var(--unisierra-gold);
+        }
+
+        .resultado-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .volver-container {
+            margin-top: 24px;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            background-color: var(--blanco);
+            color: var(--azul-petroleo);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-volver:hover {
+            background-color: #f1f5f9;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                gap: 10px;
+            }
+            
+            nav a {
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+
+            .tarjeta-articulo {
+                padding: 20px;
+            }
+
+            .quiz-acciones {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-text">
+                <h1>Plataforma de temas</h1>
+                <p>Ingeniería de Software — Evaluación y Recursos</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <span>Navegación:</span>
+        <a href="../cursos.html">Cursos</a>
+        <a href="TemasSW.html">Temas</a>
+        <a href="#" class="activo">Materiales: 2.1. Arquitectura</a>
+    </nav>
+
+    <main class="contenedor-principal">
+        <article class="tarjeta-articulo">
+            <h2>Materiales de Estudio — Tema 2.1: Arquitecturas de Software (Monolitos, MVC y Microservicios)</h2>
+            
+            <section class="seccion-contenido">
+                <h3>Información del Tema y Conceptos Clave</h3>
+                <div class="concepto-item">
+                    <p><strong>1. Patrón MVC (Modelo-Vista-Controlador):</strong> Separa la lógica de negocios (Modelo), la interfaz de usuario (Vista) y el flujo de control (Controlador).</p>
+                </div>
+                <div class="concepto-item">
+                    <p><strong>2. Aplicaciones Monolíticas:</strong> Sistemas diseñados como una sola unidad cohesiva y autocontenida.</p>
+                </div>
+                <div class="concepto-item">
+                    <p><strong>3. Microservicios:</strong> Estilo arquitectónico que estructura una aplicación como un conjunto de servicios pequeños e independientes.</p>
+                </div>
+            </section>
+
+            <section class="seccion-contenido">
+                <h3>Video de Apoyo: Monolitos vs Microservicios y Patrón MVC</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/ZS_k-_mVnfs" title="Arquitectura de Software" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <section class="seccion-quiz">
+                <div class="quiz-header">
+                    <h3>Cuestionario de Autoevaluación</h3>
+                    <span class="modulo-badge">5 PREGUNTAS</span>
+                </div>
+                <p class="quiz-intro">Pon a prueba lo aprendido en el material y el video antes de avanzar al siguiente tema.</p>
+
+                <form id="quizForm">
+                    <div class="pregunta-card" id="card-q1">
+                        <p class="pregunta-titulo">1. En el patrón MVC, ¿qué componente se encarga de gestionar la lógica de negocio y los datos?</p>
+                        <label class="opcion-label">
+                            <input type="radio" name="q1" value="a"> La Vista (View)
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q1" value="b"> El Modelo (Model)
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q1" value="c"> El Controlador (Controller)
+                        </label>
+                        <div class="feedback" id="fb-q1"></div>
+                    </div>
+
+                    <div class="pregunta-card" id="card-q2">
+                        <p class="pregunta-titulo">2. ¿Cuál es una característica principal de una arquitectura monolítica?</p>
+                        <label class="opcion-label">
+                            <input type="radio" name="q2" value="a"> Cada módulo tiene su propia base de datos independiente.
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q2" value="b"> Toda la aplicación se construye, despliega y escala como una sola unidad.
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q2" value="c"> Solo funciona mediante contenedores en la nube.
+                        </label>
+                        <div class="feedback" id="fb-q2"></div>
+                    </div>
+
+                    <div class="pregunta-card" id="card-q3">
+                        <p class="pregunta-titulo">3. ¿Qué ventaja clave ofrecen los microservicios frente a un monolito?</p>
+                        <label class="opcion-label">
+                            <input type="radio" name="q3" value="a"> Permiten escalar y desplegar servicios de forma independiente sin detener todo el sistema.
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q3" value="b"> Eliminan por completo la complejidad de la comunicación en red.
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q3" value="c"> Obligan a usar exactamente el mismo lenguaje de programación en todo el proyecto.
+                        </label>
+                        <div class="feedback" id="fb-q3"></div>
+                    </div>
+
+                    <div class="pregunta-card" id="card-q4">
+                        <p class="pregunta-titulo">4. En MVC, ¿cuál es la función del Controlador?</p>
+                        <label class="opcion-label">
+                            <input type="radio" name="q4" value="a"> Dibujar los botones y formularios en pantalla.
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q4" value="b"> Recibir las peticiones del usuario, coordinar el Modelo y seleccionar la Vista adecuada.
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q4" value="c"> Almacenar las tablas relacionales en el servidor.
+                        </label>
+                        <div class="feedback" id="fb-q4"></div>
+                    </div>
+
+                    <div class="pregunta-card" id="card-q5">
+                        <p class="pregunta-titulo">5. ¿En qué escenario suele ser más recomendable iniciar con una arquitectura monolítica?</p>
+                        <label class="opcion-label">
+                            <input type="radio" name="q5" value="a"> En equipos pequeños o etapas tempranas (MVP) donde se busca rapidez y simplicidad inicial.
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q5" value="b"> Cuando hay 50 equipos trabajando simultáneamente en distintos dominios críticos.
+                        </label>
+                        <label class="opcion-label">
+                            <input type="radio" name="q5" value="c"> Nunca, los monolitos están obsoletos y prohibidos en la industria.
+                        </label>
+                        <div class="feedback" id="fb-q5"></div>
+                    </div>
+
+                    <div class="quiz-acciones">
+                        <button type="button" class="btn-calificar" onclick="calificarQuiz()">Calificar Respuestas</button>
+                        <button type="button" class="btn-reiniciar" onclick="reiniciarQuiz()">Reiniciar Quiz</button>
+                    </div>
+                </form>
+
+                <div id="resultado-final" class="resultado-box" style="display: none;"></div>
+            </section>
+        </article>
+
+        <div class="volver-container">
+            <a href="TemasSW.html" class="btn-volver">← Volver a Temas</a>
+        </div>
+    </main>
+
+    <script>
+        const respuestasCorrectas = {
+            q1: { valor: 'b', explicacion: 'Correcto: El Modelo encapsula los datos y las reglas de negocio.' },
+            q2: { valor: 'b', explicacion: 'Correcto: En un monolito todo el código base se empaqueta y despliega unido.' },
+            q3: { valor: 'a', explicacion: 'Correcto: La independencia de despliegue y escalado es su mayor fortaleza.' },
+            q4: { valor: 'b', explicacion: 'Correcto: El Controlador actúa como intermediario entre la Vista y el Modelo.' },
+            q5: { valor: 'a', explicacion: 'Correcto: Evita la sobrecarga operativa inicial mientras el producto madura.' }
+        };
+
+        function calificarQuiz() {
+            let aciertos = 0;
+            const total = Object.keys(respuestasCorrectas).length;
+            let faltan = false;
+
+            for (let key in respuestasCorrectas) {
+                const seleccionada = document.querySelector(`input[name="${key}"]:checked`);
+                if (!seleccionada) {
+                    faltan = true;
+                }
+            }
+
+            if (faltan) {
+                alert('Por favor, responde todas las preguntas antes de calificar.');
+                return;
+            }
+
+            for (let key in respuestasCorrectas) {
+                const seleccionada = document.querySelector(`input[name="${key}"]:checked`).value;
+                const card = document.getElementById(`card-${key}`);
+                const fb = document.getElementById(`fb-${key}`);
+
+                card.classList.remove('correcta', 'incorrecta');
+
+                if (seleccionada === respuestasCorrectas[key].valor) {
+                    aciertos++;
+                    card.classList.add('correcta');
+                    fb.textContent = '✔ ' + respuestasCorrectas[key].explicacion;
+                    fb.className = 'feedback fb-ok';
+                } else {
+                    card.classList.add('incorrecta');
+                    fb.textContent = '✘ Respuesta incorrecta. Revisa los conceptos clave arriba.';
+                    fb.className = 'feedback fb-error';
+                }
+            }
+
+            const resultadoBox = document.getElementById('resultado-final');
+            const porcentaje = (aciertos / total) * 100;
+            resultadoBox.style.display = 'block';
+            resultadoBox.innerHTML = `
+                <h4>Resultado Final: ${aciertos} de ${total} (${porcentaje}%)</h4>
+                <p>${porcentaje >= 80 ? '¡Excelente dominio del tema!' : 'Te sugerimos repasar el video de apoyo e intentarlo de nuevo.'}</p>
+            `;
+        }
+
+        function reiniciarQuiz() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('resultado-final').style.display = 'none';
+            
+            for (let key in respuestasCorrectas) {
+                const card = document.getElementById(`card-${key}`);
+                const fb = document.getElementById(`fb-${key}`);
+                card.classList.remove('correcta', 'incorrecta');
+                fb.textContent = '';
+                fb.className = 'feedback';
+            }
+        }
+    </script>
+</body>
+</html>

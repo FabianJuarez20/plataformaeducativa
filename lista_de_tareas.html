@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <link rel="stylesheet" href="lista_de_tareas.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+    
+   <!-- Encabezado de toda la pagina -->
+    <header>
+        <div class="header-content">
+            <img src="logo.png" alt="Logo UNISIERRA" class="header-logo" onerror="this.src='https://via.placeholder.com/65x65?text=UNISIERRA'">
+            <div class="header-text">
+                <h1>Universidad de la Sierra</h1>
+                <p>Sistema Web de Aprendizaje ISC | Introduccion a la Ingenieria en Sistemas Computacionales</p>
+            </div>
+        </div>
+    </header>
+    <!-- Navegacion principal -->
+    <nav>
+        <a href="cursos.html">Cursos</a>
+        <a href="lista_de_tareas.html">Lista de tareas</a>
+        <a href="PanelAlumno.html">Perfil</a>
+        <a href="visualizar_calificaciones.html">Calificaciones</a>
+        <a href="reportes_de_progreso.html">Reportes de Progreso</a>
+    </nav>
+   
+<!-- nuevo requerimiento agregado aqui -->
+
+<section class="panel-pendientes" aria-label="Lista de pendientes">
+  <h3>Mis pendientes</h3>
+
+  <div class="fila-agregar">
+    <input
+      type="text"
+      id="inputPendiente"
+      placeholder="Ej. Entregar reporte de Programación Web I"
+    />
+    <button type="button" id="btnAgregarPendiente">Agregar</button>
+  </div>
+
+  <p id="contadorPendientes" class="contador-pendientes">Pendientes: 0</p>
+  <ul id="listaPendientes" class="lista-pendientes"></ul>
+</section>
+
+    <main class="main-container">
+        <h1>Lista de Tareas Pendientes</h1>
+        <form action="#" method="POST" class="formulario-tareas">
+        <section id="tarea1" >
+
+            <!-- Tarea 1 -->
+            <h2>Fecha de Entrega: <time datetime="2026-10-22T22:00">Martes 20/Oct/2026 a las 22:00</time></h2>
+            <ul>
+                <li>
+                    <details open>
+                        <summary>
+                            <label>Base de Datos</label><!--materia-->
+                            <label><input type="checkbox"> <strong>Diseño de Modelo Entidad-Relacion</strong></label>
+                        </summary>
+                        <p>Descripción: Realizar un modelo en base a la informacion de la plataforma.</p>
+                        <button type="button" class="btn-entregar">Entregar tarea</button>
+                    </details>
+                </li>
+            </ul>
+        </section>
+        
+        <hr>
+        <!--Tarea 2-->
+        <section>
+            <h2>Fecha de Entrega: <time datetime="2026-10-24T23:59">Sabado 24/Oct/2026 a las 23:59</time></h2>
+             <ul>
+                <li>
+                    <details open>
+                        <summary>
+                            <label>Fundamentos de Redes</label><!--materia-->
+                            <label><input type="checkbox"> <strong>Practica de Subnetting e IP</strong></label>
+                        </summary>
+                        <p>Descripción: Realizar la practica con valor del 33% de el semestre.</p>
+                        <button type="button" class="btn-entregar">Entregar tarea</button>
+                    </details>
+                </li>
+            </ul>
+        </section>
+        
+        <hr>
+        <!-- Tarea 3 -->
+        <section>
+            <h2>Fecha de Entrega: <time datetime="2026-10-28T23:59">Miercoles 28/Oct/2026 a las 23:59</time></h2>
+            <ul>
+                <li>
+                    <details open>
+                        <summary>
+                            <label>Hardware</label><!--materia-->
+                            <label> <input type="checkbox"><strong>Informe sobre Arquitectura Von Neumann</strong></label>
+                        </summary>
+                        <p>Descripción: Informe en base al contenido en la plataforma </p>
+                        <button type="button" class="btn-entregar">Entregar tarea</button>
+                    </details>
+                </li>
+            </ul>
+        </section>
+
+        </form>
+    </main>
+
+    <!-- pantalla emergente para la entrega de tareas -->
+
+    <div id="modal-entrega" class="modal-overlay ocultar" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-contenido">
+        <div class="modal-header">
+            <span id="modal-materia" class="modal-badge"></span>
+            <button type="button" id="btn-cerrar-modal" class="modal-cerrar" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <h2 id="modal-titulo" class="modal-titulo"></h2>
+        <p class="modal-fecha">Fecha de Entrega: <strong id="modal-fecha"></strong></p>
+
+        <!-- campo para subir el archivo de entrega para la tarea -->
+        <div class="modal-campo">
+            <label for="archivo-entrega">Subir documento:</label>
+            <input type="file" id="archivo-entrega" accept=".pdf,.doc,.docx,.zip,.rar,.png,.jpg">
+            <small id="modal-error" class="modal-error ocultar">Debes seleccionar un documento antes de guardar.</small>
+        </div>
+        <!-- Botones para guardar o cancelar la entrega de la tarea -->
+        <div class="modal-acciones">
+            <button type="button" id="btn-cancelar-entrega" class="btn-secundario">Cancelar</button>
+            <button type="button" id="btn-guardar-entrega" class="btn-primario">Guardar</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Pie de pagina -->
+    <footer style="margin-top: 40px; width: 100%; text-align: center;">
+        <p style="color: var(--gris-neutro); font-size: 0.9rem;">© 2026 Universidad de la Sierra - Ingeniería en Sistemas Computacionales</p>
+    </footer>
+
+</body>
+
+<script>
+    let botonSeleccionado = null;
+
+    function evaluarEstadoLista(tareasRestantes) {
+        if (typeof tareasRestantes !== 'number' || tareasRestantes < 0) {
+            return 'ERROR_DATO';
+        }
+        if (tareasRestantes === 0) {
+            return 'COMPLETADO';
+        }
+        return 'PENDIENTE';
+    }
+
+    function mostrarMensajeSinTareas() {
+        const contenedor = document.querySelector('.formulario-tareas');
+        if (contenedor && !document.getElementById('mensaje-vacio')) {
+            const aviso = document.createElement('div');
+            aviso.id = 'mensaje-vacio';
+            aviso.className = 'mensaje-completado';
+            aviso.textContent = 'Enhorabuena ninguna tarea que hacer';
+            contenedor.appendChild(aviso);
+        }
+    }
+
+    function entregarTarea(boton) {
+        if (!boton) {
+            return { exito: false, motivo: 'BOTON_NULO' };
+        }
+
+        const tarjeta = boton.closest('section');
+        if (!tarjeta) {
+            return { exito: false, motivo: 'TARJETA_NO_ENCONTRADA' };
+        }
+
+        tarjeta.classList.add('ocultar');
+
+        let separadorOculto = false;
+        const separador = tarjeta.nextElementSibling;
+        if (separador && separador.tagName === 'HR') {
+            separador.classList.add('ocultar');
+            separadorOculto = true;
+        }
+
+        const restantes = document.querySelectorAll('main section:not(.ocultar)').length;
+        const estadoLista = evaluarEstadoLista(restantes);
+
+        if (estadoLista === 'COMPLETADO') {
+            mostrarMensajeSinTareas();
+        }
+
+        return {
+            exito: true,
+            separadorOculto: separadorOculto,
+            restantes: restantes,
+            estadoLista: estadoLista
+        };
+    }
+
+    <!-- Funciones de la ventana emergente -->
+    function obtenerDatosTarjeta(boton) {
+        const tarjeta = boton ? boton.closest('section') : null;
+        if (!tarjeta) return null;
+
+        return {
+            materia: tarjeta.querySelector('summary label:first-child').textContent.trim(),
+            fecha: tarjeta.querySelector('h2 time').textContent.trim(),
+            titulo: tarjeta.querySelector('summary strong').textContent.trim()
+        };
+    }
+
+    function abrirModalEntrega(boton) {
+        const datos = obtenerDatosTarjeta(boton);
+        if (!datos) return;
+
+        botonSeleccionado = boton;
+        document.getElementById('modal-materia').textContent = datos.materia;
+        document.getElementById('modal-fecha').textContent = datos.fecha;
+        document.getElementById('modal-titulo').textContent = datos.titulo;
+
+        const inputArchivo = document.getElementById('archivo-entrega');
+        inputArchivo.value = '';
+        document.getElementById('modal-error').classList.add('ocultar');
+
+        document.getElementById('modal-entrega').classList.remove('ocultar');
+    }
+
+    function cerrarModalEntrega() {
+        document.getElementById('modal-entrega').classList.add('ocultar');
+        botonSeleccionado = null;
+    }
+
+    function guardarEntregaModal() {
+        const inputArchivo = document.getElementById('archivo-entrega');
+        const mensajeError = document.getElementById('modal-error');
+
+        if (!inputArchivo.files || inputArchivo.files.length === 0) {
+            mensajeError.classList.remove('ocultar');
+            return { guardado: false, motivo: 'SIN_ARCHIVO' };
+        }
+
+        const resultadoEntrega = entregarTarea(botonSeleccionado);
+        cerrarModalEntrega();
+        return { guardado: true, entrega: resultadoEntrega };
+    }
+
+    
+    document.querySelectorAll('.btn-entregar').forEach(function(boton) {
+        boton.addEventListener('click', function() {
+            abrirModalEntrega(boton);
+        });
+    });
+
+    document.getElementById('btn-guardar-entrega').addEventListener('click', guardarEntregaModal);
+    document.getElementById('btn-cancelar-entrega').addEventListener('click', cerrarModalEntrega);
+    document.getElementById('btn-cerrar-modal').addEventListener('click', cerrarModalEntrega);
+
+    document.getElementById('archivo-entrega').addEventListener('change', function() {
+        document.getElementById('modal-error').classList.add('ocultar');
+    });
+
+    document.getElementById('modal-entrega').addEventListener('click', function(e) {
+        if (e.target === this) {
+            cerrarModalEntrega();
+        }
+    });
+
+   
+    function probar(nombre, resultado, esperado) {
+        if (resultado === esperado) {
+            console.log("PASO PRUEBA " + nombre);
+        } else {
+            console.log("FALLO PRUEBA " + nombre);
+            console.log("ESPERADO: " + esperado);
+            console.log("RESULTADO: " + resultado);
+        }
+    }
+
+    function correrPruebas() {
+        const btns = document.querySelectorAll(".btn-entregar");
+
+        console.log(" PRUEBAS UNITARIAS ");
+        probar("PU-01 (Estado pendiente)", evaluarEstadoLista(2), "PENDIENTE");
+        probar("PU-02 (Estado completado)", evaluarEstadoLista(0), "COMPLETADO");
+
+        const datosCard1 = obtenerDatosTarjeta(btns[0]);
+        probar("PU-03 (Extracción de datos para modal)", datosCard1.materia, "Base de Datos");
+
+        console.log("=== PRUEBAS DE CAJA BLANCA ===");
+        probar("CB-01 (Rama if !boton)", entregarTarea(null).motivo, "BOTON_NULO");
+
+        abrirModalEntrega(btns[0]);
+        probar("CB-02 (Validación guardar sin archivo)", guardarEntregaModal().motivo, "SIN_ARCHIVO");
+        cerrarModalEntrega();
+
+        const res1 = entregarTarea(btns[0]);
+        probar("CB-03 (Rama verdadera de HR)", res1.separadorOculto, true);
+
+        entregarTarea(btns[1]);
+        const res3 = entregarTarea(btns[2]);
+        probar("CB-04 (Última tarjeta y estado completado)", res3.estadoLista, "COMPLETADO");
+
+       
+        document.querySelectorAll("main section, main hr").forEach(function(el) {
+            el.classList.remove("ocultar");
+        });
+        const mensajeFinal = document.getElementById("mensaje-vacio");
+        if (mensajeFinal) mensajeFinal.remove();
+    }
+    const inputPendiente = document.getElementById("inputPendiente");
+const btnAgregar = document.getElementById("btnAgregarPendiente");
+const listaPendientes = document.getElementById("listaPendientes");
+const contadorPendientes = document.getElementById("contadorPendientes");
+
+function actualizarContador() {
+  const totalPendientes = listaPendientes.querySelectorAll(
+    ".texto-pendiente:not(.completado)"
+  ).length;
+  contadorPendientes.textContent = "Pendientes: " + totalPendientes;
+}
+
+function agregarPendiente() {
+  const texto = inputPendiente.value.trim();
+  if (texto === "") return;
+
+  // Crear los elementos del DOM
+  const item = document.createElement("li");
+  item.className = "item-pendiente";
+
+  const spanTexto = document.createElement("span");
+  spanTexto.className = "texto-pendiente";
+  spanTexto.textContent = texto;
+
+  // Tachar o destachar al hacer clic en el texto
+  spanTexto.addEventListener("click", function () {
+    spanTexto.classList.toggle("completado");
+    actualizarContador();
+  });
+
+  const btnEliminar = document.createElement("button");
+  btnEliminar.type = "button";
+  btnEliminar.className = "btn-eliminar";
+  btnEliminar.textContent = "Eliminar";
+
+  // Borrar el elemento al hacer clic en Eliminar
+  btnEliminar.addEventListener("click", function () {
+    item.remove();
+    actualizarContador();
+  });
+
+  item.appendChild(spanTexto);
+  item.appendChild(btnEliminar);
+  listaPendientes.appendChild(item);
+
+  inputPendiente.value = "";
+  inputPendiente.focus();
+  actualizarContador();
+}
+
+// Eventos para agregar con el botón o presionando Enter
+btnAgregar.addEventListener("click", agregarPendiente);
+
+inputPendiente.addEventListener("keydown", function (evento) {
+  if (evento.key === "Enter") {
+    agregarPendiente();
+  }
+});
+
+</script>
+</html>

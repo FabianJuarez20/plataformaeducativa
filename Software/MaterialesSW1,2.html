@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materiales - 1.2. Modelado UML</title>
+    <!-- Hoja de estilos externa institucional -->
+    <link rel="stylesheet" href="CSS/estilos.css">
+    <style>
+        /* ==================== VARIABLES INSTITUCIONALES ==================== */
+        :root {
+            --azul-petroleo: #2c3e50;
+            --gris-neutro: #6c757d;
+            --verde-esmeralda: #198754;
+            --naranja: #fd7e14;
+            --blanco-humo: #e2e8f0;
+            --blanco: #ffffff;
+            --unisierra-green: #006837;      
+            --unisierra-gold: #d4af37;       
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--blanco-humo);
+            color: #1e293b;
+            margin: 0;
+            padding: 0 0 40px 0;
+        }
+
+        /* ==================== HEADER INSTITUCIONAL ==================== */
+        header {
+            background-color: var(--unisierra-green);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-bottom: 4px solid var(--unisierra-gold);
+            width: 100%;
+            margin: 0;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-logo {
+            height: 65px;
+            width: 65px;
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .header-text p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            margin: 0.2rem 0 0 0;
+        }
+
+        /* ==================== NAV REFACTORIZADO (SIN <p> INTERMEDIO) ==================== */
+        nav {
+            background-color: var(--verde-esmeralda);
+            width: 100%;
+            margin: 0 0 35px 0;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--blanco);
+        }
+
+        /* Indicador activo de ubicación actual en la ruta */
+        nav .nav-current {
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                gap: 10px;
+            }
+            nav a, nav .nav-current {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ==================== CONTENEDOR PRINCIPAL ==================== */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                padding: 0 15px;
+            }
+        }
+
+        /* ==================== TARJETAS Y COMPONENTES ==================== */
+        .tarjeta {
+            background-color: var(--blanco);
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .tarjeta-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .icono-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .box-redes {
+            background-color: #2c3e50;
+            color: #f97316;
+        }
+
+        .box-bd {
+            background-color: #198754;
+            color: #ffffff;
+        }
+
+        .box-hardware {
+            background-color: #f97316;
+            color: #ffffff;
+        }
+
+        .box-software {
+            background-color: #4b5563;
+            color: #ffffff;
+        }
+
+        .tarjeta-header h2,
+        .tarjeta-header h3 {
+            color: #1e293b;
+            font-size: 1.22rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .tarjeta-body {
+            padding: 24px;
+        }
+
+        .tarjeta-footer {
+            padding: 16px 24px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .modulo-badge {
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-gold {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        /* ==================== CONCEPTOS CLAVE ==================== */
+        .conceptos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .concepto-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .concepto-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        .concepto-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .concepto-top h4 {
+            margin: 0;
+            font-size: 1.02rem;
+            color: var(--azul-petroleo);
+            font-weight: 700;
+        }
+
+        .concepto-card p {
+            margin: 0;
+            color: #475569;
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        /* ==================== VIDEO RESPONSIVO 16:9 ==================== */
+        .video-wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #0f172a;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ==================== BOTONES ==================== */
+        .btn-principal {
+            background-color: var(--unisierra-green);
+            color: var(--blanco);
+            border: none;
+            border-bottom: 3px solid var(--unisierra-gold);
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 3px 6px rgba(0, 104, 55, 0.2);
+        }
+
+        .btn-principal:hover {
+            background-color: #00522b;
+            transform: translateY(-1px);
+        }
+
+        .btn-secundario {
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            text-decoration: none;
+            border: none;
+            padding: 11px 22px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secundario:hover {
+            background-color: #1e2b37;
+            color: var(--blanco);
+        }
+
+        /* ==================== QUIZ INTERACTIVO ==================== */
+        .hidden {
+            display: none !important;
+        }
+
+        .quiz-score-pill {
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid var(--unisierra-gold);
+        }
+
+        .quiz-score-pill strong {
+            color: var(--unisierra-gold);
+        }
+
+        .progress-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gris-neutro);
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: var(--blanco-humo);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--unisierra-green), var(--verde-esmeralda));
+            border-right: 3px solid var(--unisierra-gold);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+            width: 0%;
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--azul-petroleo);
+            line-height: 1.45;
+            margin: 10px 0 20px 0;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background-color: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #1e293b;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--unisierra-green);
+            background-color: #f0fdf4;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            padding-top: 3px;
+            line-height: 1.45;
+            font-weight: 500;
+        }
+
+        .option-btn.correct {
+            border-color: var(--verde-esmeralda);
+            background-color: #dcfce7;
+        }
+
+        .option-btn.correct .option-letter {
+            background-color: var(--verde-esmeralda);
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--naranja);
+            background-color: #ffedd5;
+        }
+
+        .option-btn.incorrect .option-letter {
+            background-color: var(--naranja);
+        }
+
+        .option-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        .feedback-panel {
+            margin-top: 20px;
+            padding: 16px 18px;
+            border-radius: 10px;
+            border-left: 5px solid var(--unisierra-green);
+            background-color: #f8fafc;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .feedback-panel.is-correct {
+            border-left-color: var(--verde-esmeralda);
+            background-color: #f0fdf4;
+        }
+
+        .feedback-panel.is-incorrect {
+            border-left-color: var(--naranja);
+            background-color: #fff7ed;
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 0 0 6px 0;
+        }
+
+        .feedback-panel.is-correct .feedback-title {
+            color: #166534;
+        }
+
+        .feedback-panel.is-incorrect .feedback-title {
+            color: #9a3412;
+        }
+
+        .feedback-text {
+            margin: 0;
+            font-size: 0.93rem;
+            color: #334155;
+            line-height: 1.55;
+        }
+
+        /* ==================== RESULTADOS FINALES ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .stat-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gris-neutro);
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--unisierra-green);
+        }
+
+        .category-row {
+            margin-bottom: 12px;
+            background: #f8fafc;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .category-row-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--azul-petroleo);
+        }
+
+        .category-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .category-bar-fill {
+            height: 100%;
+            background-color: var(--verde-esmeralda);
+            border-radius: 999px;
+        }
+
+        .review-item {
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 12px;
+            background-color: var(--blanco);
+        }
+
+        .review-item.ok {
+            border-left: 4px solid var(--verde-esmeralda);
+        }
+
+        .review-item.fail {
+            border-left: 4px solid var(--naranja);
+        }
+
+        /* ==================== FOOTER / VOLVER A TEMAS ==================== */
+        .bottom-navigation {
+            max-width: 1100px;
+            margin: 10px auto 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER INSTITUCIONAL ==================== -->
+    <header>
+        <div class="header-content">
+            <div class="header-logo" aria-hidden="true">
+                <!-- Icono SVG representando diagramas y nodos UML -->
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#006837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="5" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                    <rect x="8.5" y="16" width="7" height="5" rx="1" stroke="#d4af37" stroke-width="2.3"></rect>
+                    <path d="M6.5 8v3.5h11V8"></path>
+                    <line x1="12" y1="11.5" x2="12" y2="16"></line>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>Plataforma de temas</h1>
+                <p>Ingeniería de Software — Módulo 1.2</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NAVEGACIÓN DE MIGAS DE PAN ==================== -->
+    <nav aria-label="Navegación de ruta">
+        <a href="../cursos.html">Cursos</a>
+        <a href="TemasSW.html">Temas</a>
+        <span class="nav-current" aria-current="page">Materiales: 1.2. Modelado UML</span>
+    </nav>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main>
+        <article>
+            <!-- Encabezado General de la Lección -->
+            <div class="tarjeta">
+                <div class="tarjeta-header">
+                    <div class="icono-box box-bd">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="modulo-badge" style="display: inline-block; margin-bottom: 6px;">Tema 1.2</span>
+                        <h2>Materiales de Estudio — Tema 1.2: Modelado de Sistemas con UML (Casos de Uso)</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: INFORMACIÓN DEL TEMA Y CONCEPTOS CLAVE -->
+            <section class="tarjeta" aria-labelledby="titulo-conceptos">
+                <div class="tarjeta-header">
+                    <div class="icono-box box-redes">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <h3 id="titulo-conceptos">Información del Tema y Conceptos Clave</h3>
+                </div>
+                <div class="tarjeta-body">
+                    <div class="conceptos-grid">
+                        <!-- Concepto 1: Actores -->
+                        <div class="concepto-card">
+                            <div class="concepto-top">
+                                <div class="icono-box box-redes" style="width: 42px; height: 42px; font-size: 1.1rem;">
+                                    <strong>01</strong>
+                                </div>
+                                <h4>Actores</h4>
+                            </div>
+                            <p>Roles que representan usuarios externos o sistemas que interactúan con el software.</p>
+                        </div>
+
+                        <!-- Concepto 2: Casos de Uso -->
+                        <div class="concepto-card">
+                            <div class="concepto-top">
+                                <div class="icono-box box-bd" style="width: 42px; height: 42px; font-size: 1.1rem;">
+                                    <strong>02</strong>
+                                </div>
+                                <h4>Casos de Uso</h4>
+                            </div>
+                            <p>Secuencias de acciones que realiza el sistema para proporcionar un valor observable a un actor.</p>
+                        </div>
+
+                        <!-- Concepto 3: Relaciones UML -->
+                        <div class="concepto-card">
+                            <div class="concepto-top">
+                                <div class="icono-box box-hardware" style="width: 42px; height: 42px; font-size: 1.1rem;">
+                                    <strong>03</strong>
+                                </div>
+                                <h4>Relaciones UML</h4>
+                            </div>
+                            <p>Conexiones como asociación, inclusión (include), extensión (extend) y generalización.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: VIDEO DE APOYO -->
+            <section class="tarjeta" aria-labelledby="titulo-video">
+                <div class="tarjeta-header">
+                    <div class="icono-box box-hardware">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </div>
+                    <h3 id="titulo-video">Video de Apoyo: Diagramas de Casos de Uso UML</h3>
+                </div>
+                <div class="tarjeta-body">
+                    <div class="video-wrapper">
+                        <div class="video-container">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Casos de Uso UML" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: QUIZ INTERACTIVO DE MODELADO UML -->
+            <section id="quiz-section" class="tarjeta" aria-labelledby="titulo-quiz">
+                <div class="tarjeta-header" style="justify-content: space-between; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="icono-box box-software">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 id="titulo-quiz">Evaluación Práctica: Modelado UML y Casos de Uso</h3>
+                            <span style="font-size: 0.88rem; color: var(--gris-neutro);">Comprueba tu comprensión del tema 1.2 con 12 reactivos técnicos</span>
+                        </div>
+                    </div>
+                    <div id="live-score-pill" class="quiz-score-pill hidden">
+                        Aciertos: <strong id="header-score">0 / 12</strong>
+                    </div>
+                </div>
+
+                <!-- Vista A: Introducción al Quiz -->
+                <div id="quiz-start-view">
+                    <div class="tarjeta-body">
+                        <p style="margin: 0; color: #475569; font-size: 0.96rem; line-height: 1.6;">
+                            Evalúa tus conocimientos sobre el Lenguaje Unificado de Modelado (UML 2.5). Incluye reactivos sobre <strong>Actores y Casos de Uso</strong>, relaciones <strong>«include», «extend» y Generalización</strong>, clasificación entre <strong>Diagramas Estructurales y de Comportamiento</strong>, así como <strong>Diagramas de Clases, Secuencia, Estados y Actividades</strong>.
+                        </p>
+                    </div>
+                    <div class="tarjeta-footer">
+                        <span class="modulo-badge">12 Preguntas • Retroalimentación Inmediata</span>
+                        <button type="button" id="btn-start-quiz" class="btn-principal">
+                            <span>Comenzar Evaluación</span>
+                            <span>&#10140;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vista B: Pregunta Activa -->
+                <div id="quiz-active-view" class="hidden">
+                    <div class="tarjeta-body">
+                        <div class="progress-wrapper">
+                            <div class="progress-meta">
+                                <span id="question-counter">Pregunta 1 de 12</span>
+                                <span id="progress-percent">8% completado</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="progress-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <span id="question-category-badge" class="modulo-badge">Categoría</span>
+                        <h4 id="question-text" class="question-title">Cargando enunciado...</h4>
+
+                        <div id="options-container" class="options-list"></div>
+
+                        <div id="feedback-panel" class="feedback-panel hidden">
+                            <h5 id="feedback-title" class="feedback-title">Resultado</h5>
+                            <p id="feedback-text" class="feedback-text"></p>
+                        </div>
+                    </div>
+                    <div class="tarjeta-footer">
+                        <span class="modulo-badge badge-gold">Estándar OMG UML 2.5</span>
+                        <button type="button" id="btn-next-question" class="btn-principal hidden">
+                            <span id="btn-next-label">Siguiente Pregunta</span>
+                            <span>&#10140;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vista C: Resultados Finales -->
+                <div id="quiz-results-view" class="hidden">
+                    <div class="tarjeta-body">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-label">Calificación</span>
+                                <span id="final-percentage" class="stat-value">0%</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Aciertos</span>
+                                <span id="final-score" class="stat-value" style="color: var(--azul-petroleo);">0 / 12</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Nivel Alcanzado</span>
+                                <span id="final-grade-label" class="stat-value" style="font-size: 1.35rem; padding-top: 6px; display: block;">Evaluado</span>
+                            </div>
+                        </div>
+
+                        <div id="result-banner" class="feedback-panel is-correct" style="margin-top: 0; margin-bottom: 22px;">
+                            <h5 id="result-banner-title" class="feedback-title">Diagnóstico General</h5>
+                            <p id="result-banner-text" class="feedback-text"></p>
+                        </div>
+
+                        <h4 style="font-size: 1.02rem; color: var(--azul-petroleo); margin: 0 0 12px 0;">Desempeño por Área Temática</h4>
+                        <div id="category-breakdown" style="margin-bottom: 22px;"></div>
+
+                        <details style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px;">
+                            <summary style="font-weight: 700; color: var(--azul-petroleo); cursor: pointer; font-size: 0.95rem;">
+                                Ver revisión detallada de las 12 preguntas y sus explicaciones
+                            </summary>
+                            <div id="review-container" style="margin-top: 14px;"></div>
+                        </details>
+                    </div>
+                    <div class="tarjeta-footer">
+                        <span class="modulo-badge">Evaluación Completada</span>
+                        <button type="button" id="btn-retry-quiz" class="btn-principal">
+                            <span>&#8635;</span>
+                            <span>Volver a Intentar Quiz</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- ==================== ENLACE PARA VOLVER A TEMAS ==================== -->
+    <footer class="bottom-navigation">
+        <a href="TemasSW.html" class="btn-secundario">&#8592; Volver a Temas</a>
+    </footer>
+
+    <script>
+        /* ==================== BANCO DE 12 PREGUNTAS SOBRE MODELADO UML ==================== */
+        const quizQuestions = [
+            {
+                category: "Actores y Casos de Uso",
+                question: "En un Diagrama de Casos de Uso UML, ¿qué representa correctamente un 'Actor'?",
+                options: [
+                    "Una clase interna de la base de datos que almacena registros de usuarios.",
+                    "Un rol externo (persona, hardware o sistema externo) que interactúa con el sistema y se sitúa fuera de sus límites.",
+                    "Un módulo interno encargado de autenticar sesiones dentro del servidor.",
+                    "Una pantalla o formulario específico de la interfaz gráfica."
+                ],
+                correctIndex: 1,
+                explanation: "Un actor representa un rol externo al sistema que inicia o participa en casos de uso para lograr un objetivo. Siempre se dibuja fuera del rectángulo que delimita la frontera del sistema."
+            },
+            {
+                category: "Actores y Casos de Uso",
+                question: "¿Qué diferencia a un Actor Primario de un Actor Secundario en el modelado de Casos de Uso?",
+                options: [
+                    "El actor primario siempre es humano y el secundario siempre es una base de datos.",
+                    "El actor primario inicia el caso de uso para obtener un resultado de valor; el secundario es invocado por el sistema para asistir en la ejecución.",
+                    "El actor primario tiene permisos de administrador y el secundario solo de lectura.",
+                    "El actor secundario se dibuja dentro de la frontera del sistema y el primario fuera."
+                ],
+                correctIndex: 1,
+                explanation: "El actor primario dispara el caso de uso buscando un beneficio directo (por ejemplo, un Cliente realizando una compra), mientras que el secundario responde a solicitudes del sistema (como una Pasarela de Pagos externa)."
+            },
+            {
+                category: "Relaciones en Casos de Uso",
+                question: "¿Cuándo debe utilizarse la relación estereotipada «include» entre un caso de uso base y un caso de uso incluido?",
+                options: [
+                    "Cuando el comportamiento incluido es opcional y solo ocurre bajo una condición excepcional.",
+                    "Cuando el comportamiento del caso de uso incluido es obligatorio y siempre se ejecuta como parte del caso de uso base.",
+                    "Cuando un actor hereda los permisos de otro actor más general.",
+                    "Cuando dos casos de uso son mutuamente excluyentes."
+                ],
+                correctIndex: 1,
+                explanation: "La relación «include» indica dependencia obligatoria: cada vez que se ejecuta el caso de uso base, se ejecuta también el incluido (por ejemplo, 'Realizar Transferencia' incluye obligatoriamente 'Validar Saldo')."
+            },
+            {
+                category: "Relaciones en Casos de Uso",
+                question: "En una relación «extend» entre dos casos de uso, ¿en qué dirección apunta la flecha discontinua en UML?",
+                options: [
+                    "Desde el caso de uso base hacia el caso de uso de extensión.",
+                    "Desde el caso de uso de extensión (opcional) hacia el caso de uso base.",
+                    "En ambos sentidos con doble punta de flecha cerrada.",
+                    "Desde el actor principal hacia el punto de extensión."
+                ],
+                correctIndex: 1,
+                explanation: "En UML, la flecha de «extend» apunta desde el caso de uso extensor hacia el caso de uso base, indicando que el comportamiento opcional amplía al base en un punto de extensión sin que el caso base dependa de él."
+            },
+            {
+                category: "Relaciones en Casos de Uso",
+                question: "Si los actores 'Estudiante' y 'Docente' comparten el caso de uso 'Iniciar Sesión', ¿qué relación UML permite modelar que ambos son tipos especializados de 'Usuario Académico'?",
+                options: [
+                    "Relación de inclusión («include»)",
+                    "Relación de extensión («extend»)",
+                    "Generalización (herencia con flecha de triángulo hueco)",
+                    "Agregación compartida (rombo hueco)"
+                ],
+                correctIndex: 2,
+                explanation: "La generalización entre actores permite que actores hijos ('Estudiante', 'Docente') hereden todas las asociaciones de casos de uso del actor padre ('Usuario Académico'), evitando duplicar líneas."
+            },
+            {
+                category: "Clasificación de Diagramas UML",
+                question: "¿Cuál de los siguientes grupos pertenece exclusivamente a los Diagramas Estructurales (estáticos) de UML 2.5?",
+                options: [
+                    "Diagrama de Secuencia, Diagrama de Actividades y Diagrama de Estados.",
+                    "Diagrama de Clases, Diagrama de Componentes y Diagrama de Despliegue.",
+                    "Diagrama de Casos de Uso, Diagrama de Comunicación y Diagrama de Tiempos.",
+                    "Diagrama de Actividades, Diagrama de Clases y Diagrama de Paquetes."
+                ],
+                correctIndex: 1,
+                explanation: "Los diagramas estructurales representan la arquitectura estática del sistema: Clases, Objetos, Componentes, Despliegue, Paquetes, Estructura Compuesta y Perfiles."
+            },
+            {
+                category: "Clasificación de Diagramas UML",
+                question: "¿Qué tipo de diagrama UML es el más adecuado para modelar el flujo de trabajo paso a paso de un proceso de negocio, incluyendo decisiones condicionales y bifurcaciones en paralelo (fork/join)?",
+                options: [
+                    "Diagrama de Despliegue",
+                    "Diagrama de Actividades",
+                    "Diagrama de Paquetes",
+                    "Diagrama de Estructura Compuesta"
+                ],
+                correctIndex: 1,
+                explanation: "El Diagrama de Actividades modela flujos de control y de datos paso a paso, permitiendo representar nodos de decisión (rombos) y ejecución concurrente mediante barras de sincronización (fork y join)."
+            },
+            {
+                category: "Diagrama de Clases",
+                question: "En un Diagrama de Clases UML, ¿qué diferencia a la Composición (rombo relleno) de la Agregación (rombo hueco)?",
+                options: [
+                    "En la composición el ciclo de vida de las partes depende estrictamente del todo; si el todo se destruye, las partes también.",
+                    "La agregación solo se usa entre interfaces y la composición entre clases abstractas.",
+                    "La composición representa herencia múltiple y la agregación representa dependencia temporal.",
+                    "No existe diferencia semántica; ambas son intercambiables."
+                ],
+                correctIndex: 0,
+                explanation: "La composición implica propiedad fuerte y dependencia de ciclo de vida (ej. 'Factura' y 'LíneaDeFactura'), mientras que en la agregación las partes pueden existir independientemente del contenedor (ej. 'Equipo' y 'Jugador')."
+            },
+            {
+                category: "Diagrama de Clases",
+                question: "En la notación de atributos y métodos de una clase UML, ¿qué significan respectivamente los símbolos de visibilidad '+', '-' y '#'?",
+                options: [
+                    "Estático (+), Constante (-), Abstracto (#).",
+                    "Público (+), Privado (-), Protegido (#).",
+                    "Entrada (+), Salida (-), Entrada/Salida (#).",
+                    "Obligatorio (+), Opcional (-), Derivado (#)."
+                ],
+                correctIndex: 1,
+                explanation: "En UML, '+' indica visibilidad pública (accesible desde cualquier clase), '-' indica privada (solo dentro de la misma clase) y '#' indica protegida (accesible desde la propia clase y sus subclases)."
+            },
+            {
+                category: "Diagrama de Secuencia",
+                question: "En un Diagrama de Secuencia UML, ¿cómo se representa el paso del tiempo y el orden cronológico en el que se envían los mensajes entre objetos?",
+                options: [
+                    "De derecha a izquierda a través de los paquetes.",
+                    "De arriba hacia abajo a lo largo de las líneas de vida (lifelines) verticales.",
+                    "Mediante el grosor de las flechas de retorno.",
+                    "Únicamente mediante etiquetas numéricas sin importar la posición vertical."
+                ],
+                correctIndex: 1,
+                explanation: "En un diagrama de secuencia, el eje horizontal muestra los participantes (objetos/actores) y el eje vertical representa el avance del tiempo de arriba hacia abajo."
+            },
+            {
+                category: "Diagrama de Secuencia",
+                question: "¿Qué diferencia visual existe en un Diagrama de Secuencia entre un mensaje síncrono y un mensaje asíncrono?",
+                options: [
+                    "El mensaje síncrono tiene punta de flecha triangular rellena (el emisor espera respuesta); el asíncrono tiene punta de flecha abierta (el emisor continúa sin bloquearse).",
+                    "El mensaje síncrono es una línea discontinua y el asíncrono es una línea doble.",
+                    "El mensaje síncrono apunta siempre hacia la izquierda y el asíncrono hacia la derecha.",
+                    "El mensaje asíncrono solo puede enviarse a actores humanos."
+                ],
+                correctIndex: 0,
+                explanation: "La punta de flecha sólida (rellena) denota una llamada síncrona donde el remitente queda bloqueado esperando que termine la operación; la punta abierta indica comunicación asíncrona."
+            },
+            {
+                category: "Diagrama de Estados",
+                question: "¿Para qué se utiliza un Diagrama de Máquina de Estados en el modelado UML?",
+                options: [
+                    "Para mostrar la distribución física de servidores y nodos de red en producción.",
+                    "Para describir los distintos estados por los que pasa un objeto durante su ciclo de vida y las transiciones disparadas por eventos.",
+                    "Para listar todos los requisitos funcionales del proyecto por prioridad.",
+                    "Para representar la jerarquía de carpetas del código fuente."
+                ],
+                correctIndex: 1,
+                explanation: "El Diagrama de Estados modela el comportamiento reactivo de una instancia específica (por ejemplo, un 'Pedido': Creado -> Pagado -> Enviado -> Entregado) frente a eventos externos o internos."
+            }
+        ];
+
+        /* ==================== ESTADO Y REFERENCIAS DEL DOM ==================== */
+        let currentIndex = 0;
+        let score = 0;
+        let answeredCurrent = false;
+        let userHistory = [];
+
+        const quizStartView = document.getElementById('quiz-start-view');
+        const quizActiveView = document.getElementById('quiz-active-view');
+        const quizResultsView = document.getElementById('quiz-results-view');
+
+        const liveScorePill = document.getElementById('live-score-pill');
+        const headerScoreEl = document.getElementById('header-score');
+
+        const btnStartQuiz = document.getElementById('btn-start-quiz');
+        const btnNextQuestion = document.getElementById('btn-next-question');
+        const btnNextLabel = document.getElementById('btn-next-label');
+        const btnRetryQuiz = document.getElementById('btn-retry-quiz');
+
+        const questionCounterEl = document.getElementById('question-counter');
+        const progressPercentEl = document.getElementById('progress-percent');
+        const progressFillEl = document.getElementById('progress-fill');
+        const questionCategoryBadgeEl = document.getElementById('question-category-badge');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const feedbackPanelEl = document.getElementById('feedback-panel');
+        const feedbackTitleEl = document.getElementById('feedback-title');
+        const feedbackTextEl = document.getElementById('feedback-text');
+
+        /* ==================== LÓGICA DEL QUIZ ==================== */
+        function startQuiz() {
+            currentIndex = 0;
+            score = 0;
+            answeredCurrent = false;
+            userHistory = [];
+
+            headerScoreEl.textContent = `0 / ${quizQuestions.length}`;
+            liveScorePill.classList.remove('hidden');
+
+            quizStartView.classList.add('hidden');
+            quizResultsView.classList.add('hidden');
+            quizActiveView.classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const item = quizQuestions[currentIndex];
+            const total = quizQuestions.length;
+            const percent = Math.round(((currentIndex + 1) / total) * 100);
+
+            questionCounterEl.textContent = `Pregunta ${currentIndex + 1} de ${total}`;
+            progressPercentEl.textContent = `${percent}% completado`;
+            progressFillEl.style.width = `${percent}%`;
+
+            questionCategoryBadgeEl.textContent = item.category;
+            questionTextEl.textContent = `${currentIndex + 1}. ${item.question}`;
+
+            feedbackPanelEl.classList.add('hidden');
+            btnNextQuestion.classList.add('hidden');
+
+            optionsContainerEl.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            item.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.innerHTML = `
+                    <span class="option-letter">${letters[idx]}</span>
+                    <span class="option-text">${optionText}</span>
+                `;
+                btn.addEventListener('click', () => handleSelectOption(idx));
+                optionsContainerEl.appendChild(btn);
+            });
+        }
+
+        function handleSelectOption(selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const item = quizQuestions[currentIndex];
+            const isCorrect = selectedIndex === item.correctIndex;
+            const buttons = optionsContainerEl.querySelectorAll('.option-btn');
+
+            if (isCorrect) {
+                score++;
+                headerScoreEl.textContent = `${score} / ${quizQuestions.length}`;
+            }
+
+            userHistory.push({
+                question: item.question,
+                category: item.category,
+                selected: item.options[selectedIndex],
+                correct: item.options[item.correctIndex],
+                explanation: item.explanation,
+                isCorrect: isCorrect
+            });
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === item.correctIndex) {
+                    btn.classList.add('correct');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('incorrect');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            feedbackPanelEl.classList.remove('hidden', 'is-correct', 'is-incorrect');
+            if (isCorrect) {
+                feedbackPanelEl.classList.add('is-correct');
+                feedbackTitleEl.innerHTML = '&#10004; ¡Respuesta Correcta!';
+            } else {
+                feedbackPanelEl.classList.add('is-incorrect');
+                feedbackTitleEl.innerHTML = '&#10006; Respuesta Incorrecta';
+            }
+            feedbackTextEl.textContent = item.explanation;
+
+            btnNextLabel.textContent = (currentIndex === quizQuestions.length - 1)
+                ? 'Ver Resultados Finales'
+                : 'Siguiente Pregunta';
+            btnNextQuestion.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizActiveView.classList.add('hidden');
+            quizResultsView.classList.remove('hidden');
+            liveScorePill.classList.add('hidden');
+
+            const total = quizQuestions.length;
+            const pct = Math.round((score / total) * 100);
+
+            document.getElementById('final-percentage').textContent = `${pct}%`;
+            document.getElementById('final-score').textContent = `${score} / ${total}`;
+
+            const gradeLabel = document.getElementById('final-grade-label');
+            const banner = document.getElementById('result-banner');
+            const bannerTitle = document.getElementById('result-banner-title');
+            const bannerText = document.getElementById('result-banner-text');
+
+            banner.classList.remove('is-correct', 'is-incorrect');
+
+            if (pct >= 85) {
+                gradeLabel.textContent = 'Excelente';
+                gradeLabel.style.color = 'var(--verde-esmeralda)';
+                banner.classList.add('is-correct');
+                bannerTitle.textContent = '¡Dominio Sobresaliente en Modelado UML!';
+                bannerText.textContent = 'Has demostrado una sólida comprensión de Casos de Uso, relaciones «include»/«extend», diagramas estructurales y de comportamiento.';
+            } else if (pct >= 60) {
+                gradeLabel.textContent = 'Aprobado';
+                gradeLabel.style.color = 'var(--unisierra-green)';
+                banner.classList.add('is-correct');
+                bannerTitle.textContent = '¡Buen Desempeño Académico!';
+                bannerText.textContent = 'Cuentas con buenas bases en UML 2.5. Revisa las áreas temáticas con menor puntaje para reforzar tu dominio.';
+            } else {
+                gradeLabel.textContent = 'En Refuerzo';
+                gradeLabel.style.color = 'var(--naranja)';
+                banner.classList.add('is-incorrect');
+                bannerTitle.textContent = 'Se Recomienda Repasar los Fundamentos';
+                bannerText.textContent = 'Repasa los conceptos clave y el video de apoyo sobre Casos de Uso UML en la parte superior, y vuelve a intentar la evaluación.';
+            }
+
+            // Desglose por categorías
+            const catStats = {};
+            userHistory.forEach(entry => {
+                if (!catStats[entry.category]) {
+                    catStats[entry.category] = { total: 0, correct: 0 };
+                }
+                catStats[entry.category].total++;
+                if (entry.isCorrect) catStats[entry.category].correct++;
+            });
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+
+            Object.entries(catStats).forEach(([catName, data]) => {
+                const catPct = Math.round((data.correct / data.total) * 100);
+                const barColor = catPct >= 75 ? 'var(--verde-esmeralda)' : (catPct >= 50 ? 'var(--unisierra-gold)' : 'var(--naranja)');
+
+                const row = document.createElement('div');
+                row.className = 'category-row';
+                row.innerHTML = `
+                    <div class="category-row-header">
+                        <span>${catName}</span>
+                        <span>${data.correct} de ${data.total} (${catPct}%)</span>
+                    </div>
+                    <div class="category-bar-bg">
+                        <div class="category-bar-fill" style="width: ${catPct}%; background-color: ${barColor};"></div>
+                    </div>
+                `;
+                breakdownEl.appendChild(row);
+            });
+
+            // Revisión detallada de respuestas
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            userHistory.forEach((entry, idx) => {
+                const div = document.createElement('div');
+                div.className = `review-item ${entry.isCorrect ? 'ok' : 'fail'}`;
+                div.innerHTML = `
+                    <div style="font-weight: 700; color: var(--azul-petroleo); margin-bottom: 6px; font-size: 0.94rem;">
+                        ${idx + 1}. ${entry.question}
+                    </div>
+                    <div style="font-size: 0.88rem; margin-bottom: 4px; color: ${entry.isCorrect ? '#166534' : '#9a3412'};">
+                        <strong>Tu respuesta:</strong> ${entry.selected} ${entry.isCorrect ? '(&#10004;)' : '(&#10006;)'}
+                    </div>
+                    ${!entry.isCorrect ? `<div style="font-size: 0.88rem; margin-bottom: 6px; color: #166534;"><strong>Respuesta correcta:</strong> ${entry.correct}</div>` : ''}
+                    <div style="font-size: 0.85rem; color: #475569; background: #f8fafc; padding: 8px 10px; border-radius: 6px; margin-top: 6px;">
+                        <strong>Explicación:</strong> ${entry.explanation}
+                    </div>
+                `;
+                reviewContainer.appendChild(div);
+            });
+        }
+
+        btnStartQuiz.addEventListener('click', startQuiz);
+        btnNextQuestion.addEventListener('click', nextQuestion);
+        btnRetryQuiz.addEventListener('click', startQuiz);
+    </script>
+</body>
+</html>
